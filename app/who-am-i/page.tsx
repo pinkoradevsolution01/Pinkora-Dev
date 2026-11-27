@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/page-hero';
 
 export const metadata: Metadata = {
-  title: 'Who Am I',
+  title: 'About',
   alternates: { canonical: '/who-am-i' },
   description: 'Learn about Jay-Be Gubot, the developer and founder behind JVerse.',
 };
@@ -128,7 +128,7 @@ const certifications = [
 export default function AboutPage() {
   return (
     <main>
-      <PageHero eyebrow="Who Am I" title="Technology with a practical point of view." description="I build cross-platform systems that help people, businesses, and communities work with more confidence." />
+      <PageHero eyebrow="About" title="Technology with a practical point of view." description="I build cross-platform systems that help people, businesses, and communities work with more confidence." />
 
       <section className="next-section next-container next-about-intro">
         <div>

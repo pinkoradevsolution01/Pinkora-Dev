@@ -5,9 +5,10 @@ import { HeroVideo } from '@/components/hero-video';
 import { LandingExperience } from '@/components/landing-experience';
 import { FeedbackSection } from '@/components/feedback-section';
 import { InnovationOverview } from '@/components/innovation-overview';
+import { MangaOverview } from '@/components/manga-overview';
 
 export const metadata: Metadata = {
-  title: 'Overview Page',
+  title: 'Home',
   alternates: { canonical: '/overview' },
   description: 'JVerse is Jay-Be Gubot’s portfolio for practical digital systems, software solutions, and community innovation.',
 };
@@ -20,7 +21,7 @@ const projects = [
   { title: 'Custom Web Systems', description: 'Fast, focused applications designed around real workflows and growth.', href: '/get-in-touch' },
 ];
 
-export default function HomePage() {
+function LegacyOverview() {
   return (
     <LandingExperience>
       <HeroVideo />
@@ -62,4 +63,8 @@ export default function HomePage() {
       <FeedbackSection eyebrow="JVerse voices" title="Feedback from the community." description="A few perspectives from people who have shared their JVerse experience." />
     </LandingExperience>
   );
+}
+
+export default function HomePage() {
+  return <MangaOverview />;
 }

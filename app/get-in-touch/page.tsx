@@ -3,7 +3,7 @@ import { ContactForm } from '@/components/contact-form';
 import { PageHero } from '@/components/page-hero';
 
 export const metadata: Metadata = {
-  title: 'Get in Touch',
+  title: 'Start a Project',
   alternates: { canonical: '/get-in-touch' },
   description: 'Contact JVerse to discuss a website, software system, or digital workflow.',
 };
@@ -12,8 +12,8 @@ export default function ContactPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Get in Touch"
-        title="Let&apos;s make something useful."
+        eyebrow="Start a Project"
+        title="Let&apos;s build the next chapter."
         description="Tell us about the system, product, or workflow you want to improve."
       />
       <section className="next-section next-container next-contact-layout">

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/page-hero';
 
 export const metadata: Metadata = {
-  title: 'Solutions',
+  title: 'Services',
   alternates: { canonical: '/solutions' },
   description: 'Discover JVerse web development, business systems, mobile apps, and system integration solutions.',
 };
@@ -18,7 +18,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <main>
-      <PageHero eyebrow="Solutions" title="Systems built around your business." description="Professional software development services shaped around real needs, clear outcomes, and long-term growth." />
+      <PageHero eyebrow="Services" title="Systems built around your business." description="Professional software development services shaped around real needs, clear outcomes, and long-term growth." />
       <section className="next-section next-container">
         <p className="next-lead">JVerse builds practical digital products that make operations smoother and information easier to act on. Every engagement starts by understanding the work behind the screen.</p>
         <div className="next-card-grid next-service-grid">

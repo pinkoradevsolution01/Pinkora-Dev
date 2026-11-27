@@ -23,7 +23,7 @@ export function ProjectCaseStudy({ project, image, imageAlt, challenge, approach
       </div>
       <figure className="next-case-study-preview">
         <div className="next-case-study-logo"><Image src={image} alt={imageAlt} fill sizes="(max-width: 800px) 100vw, 40vw" /></div>
-        <figcaption><span>Illustrative workflow snapshot</span><ol>{workflow.map((step) => <li key={step}>{step}</li>)}</ol></figcaption>
+        <figcaption><span>Project identity artwork · workflow outline</span><ol>{workflow.map((step) => <li key={step}>{step}</li>)}</ol></figcaption>
       </figure>
     </div>
   </section>;

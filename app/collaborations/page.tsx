@@ -4,7 +4,7 @@ import { FeedbackSection } from '@/components/feedback-section';
 import { PageHero } from '@/components/page-hero';
 
 export const metadata: Metadata = {
-  title: 'Collaborations',
+  title: 'Community',
   alternates: { canonical: '/collaborations' },
   description: 'Explore JVerse collaborations, trusted client work, and community feedback.',
 };
@@ -32,7 +32,7 @@ export default function ClientsPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Collaborations"
+        eyebrow="Community"
         title="Built alongside ambitious teams."
         description="We work with businesses and organizations that value thoughtful systems, reliable delivery, and practical innovation."
       />

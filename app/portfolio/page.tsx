@@ -7,7 +7,7 @@ import { PageHero } from '@/components/page-hero';
 import { ProjectCaseStudy } from '@/components/project-case-study';
 
 export const metadata: Metadata = {
-  title: 'Portfolio',
+  title: 'Work',
   alternates: { canonical: '/portfolio' },
   description: 'Explore JVerse case studies: Smart Monitoring System, EduKonekta, and AuraLink—a private, local-first reflection app.',
   keywords: ['Full-Stack Developer Philippines', 'Business System Development', 'Flutter POS System', 'Next.js Developer', 'Education Technology'],
@@ -52,7 +52,7 @@ export default function ProjectsPage() {
   return (
     <ContentCopyDeterrent>
       <main>
-      <PageHero eyebrow="Portfolio" title="Practical technology, thoughtfully connected." description="Solutions that enhance visibility, strengthen operations, and help teams move with confidence." />
+      <PageHero eyebrow="Work" title="The creations." description="Project chapters shaped around real people, clear constraints, and useful digital outcomes." />
 
       <section id="jverse-ai" className="next-section next-container next-edu-project-intro next-ai-project-highlight">
         <div className="next-project-logo-panel next-ai-project-logo"><Image src="/images/jverse-ai.png" alt="JVerse AI neon monogram" fill priority sizes="(max-width: 800px) 100vw, 38vw" /></div>

@@ -7,15 +7,16 @@ import { trackAnalyticsEvent } from '@/lib/analytics-client';
 import { KuyaJayAssistant } from '@/components/kuya-jay-assistant';
 
 const links = [
-  { href: '/overview', label: 'Overview Page' },
-  { href: '/who-am-i', label: 'Who Am I' },
-  { href: '/solutions', label: 'Solutions' },
-  { href: '/collaborations', label: 'Collaborations' },
-  { href: '/get-in-touch', label: 'Get in Touch' },
+  { href: '/overview', label: 'Home' },
+  { href: '/solutions', label: 'Services' },
+  { href: '/who-am-i', label: 'About' },
+  { href: '/collaborations', label: 'Community' },
+  { href: '/get-in-touch', label: 'Start a Project' },
 ];
 
 const portfolioLinks = [
-  { href: '/portfolio', label: 'Portfolio overview' },
+  { href: '/portfolio', label: 'Work overview' },
+  { href: '/portfolio#jverse-ai', label: 'JVerse AI' },
   { href: '/portfolio/voices-of-innovation', label: 'Voices of Innovation' },
   { href: '/portfolio/voices-of-innovation#leaderboard', label: 'Leaderboards' },
   { href: '/portfolio#smart-monitoring-system', label: "Smart M' System" },
@@ -64,31 +65,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  useEffect(() => {
-    const root = contentRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const sections = Array.from(root.querySelectorAll<HTMLElement>('main:not(.next-landing-experience) > section'));
-    const items = Array.from(root.querySelectorAll<HTMLElement>(
-      'main:not(.next-landing-experience) .next-card-grid > article, main:not(.next-landing-experience) .next-flow-grid > div, main:not(.next-landing-experience) .next-about-intro > div, main:not(.next-landing-experience) .next-about-intro > img, main:not(.next-landing-experience) .next-contact-layout > div, main:not(.next-landing-experience) .next-contact-layout > aside',
-    ));
-
-    sections.forEach((element) => element.classList.add('next-scroll-reveal'));
-    items.forEach((element, index) => {
-      element.classList.add('next-scroll-reveal', 'next-scroll-reveal-item');
-      element.style.setProperty('--scroll-reveal-delay', `${(index % 6) * 65}ms`);
-    });
-
-    const targets = [...new Set([...sections, ...items])];
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting)),
-      { threshold: 0.12, rootMargin: '0px 0px -7% 0px' },
-    );
-
-    targets.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, [pathname]);
-
   function toggleTheme() {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(nextTheme);
@@ -117,7 +93,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </button>
           <nav className={`next-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
             <div className="next-nav-links">
-              {links.slice(0, 2).map((link) => (
+              {links.slice(0, 1).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -128,7 +104,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 </Link>
               ))}
               <div className={`next-nav-dropdown ${pathname.startsWith('/portfolio') ? 'is-active' : ''}`}>
-                <Link href="/portfolio" className="next-nav-portfolio-link" onClick={() => setMenuOpen(false)}>Portfolio</Link>
+                <Link href="/portfolio" className="next-nav-portfolio-link" onClick={() => setMenuOpen(false)}>Work</Link>
                 <div>
                   {portfolioLinks.map((link) => (
                     <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
@@ -137,7 +113,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   ))}
                 </div>
               </div>
-              {links.slice(2).map((link) => (
+              {links.slice(1).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -151,8 +127,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <Link href={accountUser ? '/my-account' : '/my-account?mode=register'} className="next-account-link" onClick={() => setMenuOpen(false)}>
                 {accountUser ? 'My Account' : 'Sign up'}
               </Link>
-              <Link href="/portfolio#smart-monitoring-system" className="next-header-cta" onClick={() => { trackAnalyticsEvent('consultation_cta_click', { placement: 'header' }); setMenuOpen(false); }}>
-                Book a consultation
+              <Link href="/get-in-touch" className="next-header-cta" onClick={() => { trackAnalyticsEvent('consultation_cta_click', { placement: 'header' }); setMenuOpen(false); }}>
+                Start a Project
               </Link>
             </div>
             <button className="next-theme-button" type="button" onClick={toggleTheme} aria-label="Toggle color theme">
