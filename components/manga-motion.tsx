@@ -17,8 +17,8 @@ export function MangaReveal({ children, className = '', delay = 0 }: MangaReveal
     <motion.div
       className={`manga-reveal ${className}`.trim()}
       initial={false}
-      whileInView={reduceMotion ? undefined : { opacity: [0.94, 1], y: [16, 0] }}
-      transition={{ duration: 0.42, delay, ease: 'easeOut' }}
+      whileInView={reduceMotion ? undefined : { opacity: [0.98, 1], y: [8, 0] }}
+      transition={{ duration: 0.28, delay, ease: 'easeOut' }}
       viewport={{ once: true, amount: 0.18 }}
     >
       {children}

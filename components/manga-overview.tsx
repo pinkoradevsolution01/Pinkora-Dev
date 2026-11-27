@@ -4,6 +4,7 @@ import { FeedbackSection } from '@/components/feedback-section';
 import { InnovationOverview } from '@/components/innovation-overview';
 import { MangaHero } from '@/components/manga-hero';
 import { MangaReveal } from '@/components/manga-motion';
+import { SummoningSection } from '@/components/summoning-section';
 
 const developerPanels = [
   { title: 'The builder', text: 'Jay-Be Gubot builds practical systems that connect real operations with modern software.' },
@@ -28,6 +29,7 @@ export function MangaOverview() {
   return (
     <main className="manga-home">
       <MangaHero />
+      <SummoningSection />
 
       <section className="manga-section next-container" aria-labelledby="developer-title">
         <div className="manga-section-heading"><p className="manga-kicker">01 // The developer</p><h2 id="developer-title">Built from real work, not empty hype.</h2></div>

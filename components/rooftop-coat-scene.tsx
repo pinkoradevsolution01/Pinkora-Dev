@@ -26,20 +26,29 @@ const fragmentShader = `
     if (uContainerAspect > imageAspect) {
       uv.y = (uv.y - .5) * (imageAspect / uContainerAspect) + .5;
     } else {
-      uv.x = (uv.x - .5) * (uContainerAspect / imageAspect) + .5;
+      float visibleWidth = uContainerAspect / imageAspect;
+      // Matches the hero image's object-position: 68% center exactly.
+      uv.x = uv.x * visibleWidth + (1.0 - visibleWidth) * .68;
     }
     return uv;
   }
 
   void main() {
     vec2 uv = coverUv(vUv);
-    // The source is a transparent coat-only layer. The waist remains fixed;
-    // the displacement increases only through the free lower fabric.
-    float attachment = smoothstep(.53, .78, uv.y);
-    float flutter = sin(uv.y * 25.0 + uTime * .58) + .38 * sin(uv.y * 13.0 - uTime * .31 + uv.x * 8.0);
-    float offset = flutter * .007 * attachment;
-    vec4 coat = texture2D(uCoat, uv + vec2(offset, 0.0));
-    gl_FragColor = vec4(coat.rgb, coat.a * .84);
+    // Three.js texture UVs are vertically inverted relative to the hero image.
+    // Use screen-space UVs for the mask, but keep texture sampling unchanged.
+    vec2 maskUv = vec2(uv.x, 1.0 - uv.y);
+    // The supplied source contains only the gown. Give all gown fabric a
+    // gentle flow, beginning below its shoulder/body attachment and building
+    // toward the free lower tails; the body and feet stay in the base image.
+    float attachment = smoothstep(.34, .78, maskUv.y);
+    float longWave = sin(maskUv.y * 15.0 + uTime * .52);
+    float fineWave = sin(maskUv.y * 38.0 - uTime * .27 + maskUv.x * 10.0);
+    float crossWave = sin(maskUv.x * 19.0 + maskUv.y * 10.0 + uTime * .34);
+    // Differential motion bends the cloth instead of translating the whole layer.
+    vec2 flow = vec2((longWave * .011 + fineWave * .005) * attachment, (crossWave * .0026) * attachment);
+    vec4 movingCoat = texture2D(uCoat, uv + flow);
+    gl_FragColor = vec4(movingCoat.rgb, movingCoat.a * attachment * .82);
   }
 `;
 

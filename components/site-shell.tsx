@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackAnalyticsEvent } from '@/lib/analytics-client';
 import { KuyaJayAssistant } from '@/components/kuya-jay-assistant';
+import { PointerAura } from '@/components/pointer-aura';
 
 const links = [
   { href: '/overview', label: 'Home' },
@@ -144,6 +145,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <Link href="/get-in-touch">Start a project</Link>
         </div>
       </footer>
+      <PointerAura />
       <KuyaJayAssistant />
     </div>
   );
