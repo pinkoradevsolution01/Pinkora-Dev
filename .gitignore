@@ -24,5 +24,6 @@ database-setup.sql
 .vercel
 .env*.local
 *.mp4
+!public/videos/summoning-assassin-slash.mp4
 !Intro-1.mp4
 !web-development.mp4

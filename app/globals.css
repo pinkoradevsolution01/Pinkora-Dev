@@ -470,6 +470,12 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 720px) { .manga-hero, .manga-hero-grid { min-height: 620px; }.manga-rooftop > img { object-position: 74% center; }.manga-hero-grid { display: flex; align-items: flex-end; padding-top: 76px; }.manga-hero-copy { max-width: 100%; }.manga-hero::before { background-image: linear-gradient(90deg, rgba(5, 7, 12, .94) 0%, rgba(5, 7, 12, .79) 64%, rgba(5, 7, 12, .3) 100%); }.manga-rooftop-fog { opacity: .32; }.manga-rooftop-particles { opacity: .11; } }
 @media (prefers-reduced-motion: reduce) { .manga-rooftop-canvas { display: none; }.manga-rooftop-coat, .manga-rooftop-fog, .manga-rooftop-particles { animation: none !important; } }
 
+/* Teleport sequence: the original sentinel holds, then a clean city plate expands over only the figure. */
+.manga-rooftop-city-plate { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; will-change: clip-path; }
+.manga-teleport-smoke { position: absolute; z-index: 4; right: -2%; bottom: -11%; width: min(56vw, 920px); height: min(76%, 620px); margin: 0; pointer-events: none; transform-origin: 72% 66%; will-change: opacity, transform; }.manga-teleport-smoke img { object-fit: cover; object-position: 58% bottom; filter: saturate(1.25) contrast(1.05) sepia(.12); }
+.manga-teleport-rift { position: absolute; z-index: 5; top: 51%; left: 78%; width: clamp(132px, 14.5vw, 288px); aspect-ratio: 1; border: 2px solid rgba(255, 128, 52, .55); border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 126, 48, .26) 0 6deg, transparent 6deg 20deg); box-shadow: inset 0 0 0 13px rgba(4, 5, 7, .92), inset 0 0 38px rgba(0, 0, 0, .96); mix-blend-mode: screen; pointer-events: none; transform-origin: center; }.manga-teleport-rift::before, .manga-teleport-rift::after { position: absolute; border: 1px solid rgba(255, 220, 182, .42); border-radius: inherit; content: ''; inset: 13%; }.manga-teleport-rift::after { border-style: dashed; inset: 29%; }
+.manga-teleport-rift::before, .manga-teleport-rift::after { display: none; }
+
 /* Keep the desktop hero within the visible scene so copy and actions never fall below it. */
 @media (min-width: 721px) {
   .manga-hero { height: min(56.25vw, calc(100svh - 112px)); min-height: 0; padding: 0; }
@@ -546,10 +552,47 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 720px) { .manga-summoning-artifact, .artifact-ring, .artifact-orb, .artifact-shards { top: 53%; left: 50%; width: min(70vw, 360px); }.artifact-ring { width: min(84vw, 430px); } }
 
 /* Army reveal: realistic smoke and embers replace the relic chapter. */
-.manga-summoning-artifacts { display: none; }.manga-army-smoke { position: absolute; z-index: 3; inset: 0; margin: 0; overflow: hidden; pointer-events: none; }.manga-army-smoke img { object-fit: cover; object-position: center bottom; filter: brightness(1.16) contrast(1.08) saturate(1.1); animation: manga-army-smoke-drift 22s ease-in-out infinite alternate; }.manga-stack-paper-top, .manga-stack-frame.is-static .manga-stack-paper-top { top: clamp(92px, 14svh, 156px); bottom: auto; }
+.manga-summoning-artifacts { display: none; }.manga-army-smoke { position: absolute; z-index: 3; inset: 0; margin: 0; overflow: hidden; pointer-events: none; }.manga-army-smoke-half { position: absolute; inset: 0; display: block; will-change: clip-path, transform, opacity; }.manga-army-smoke img { object-fit: cover; object-position: center bottom; filter: brightness(1.16) contrast(1.08) saturate(1.1); animation: manga-army-smoke-drift 22s ease-in-out infinite alternate; }.manga-stack-paper-top, .manga-stack-frame.is-static .manga-stack-paper-top { top: clamp(92px, 14svh, 156px); bottom: auto; }
 @keyframes manga-army-smoke-drift { 0% { transform: scale(1.03) translate3d(-1.5%, 2%, 0); } 50% { transform: scale(1.09) translate3d(2%, -1%, 0); } 100% { transform: scale(1.05) translate3d(4%, 1%, 0); } }
 @media (max-width: 720px) { .manga-stack-paper-top, .manga-stack-frame.is-static .manga-stack-paper-top { top: clamp(72px, 11svh, 104px); }.manga-army-smoke img { object-position: 54% bottom; } }
 @media (prefers-reduced-motion: reduce) { .manga-army-smoke { opacity: .64 !important; }.manga-army-smoke img { animation: none; } }
 
 /* The army stays visible in its original artwork while smoke passes in front. */
-.manga-army-smoke { z-index: 5; }.manga-summoning-soldier { filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .75)); }.manga-summoning-soldier img, .manga-summoning-army.is-static .manga-summoning-soldier img { filter: none; opacity: 1; }
+.manga-army-smoke { z-index: 8; }.manga-summoning-soldier { filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .75)); }.manga-summoning-soldier img, .manga-summoning-army.is-static .manga-summoning-soldier img { filter: none; opacity: 1; }
+
+/* A single ember-charged slash splits the smoke before it perishes. */
+.manga-army-slash-energy { position: absolute; z-index: 9; inset: 0; display: block; pointer-events: none; background: linear-gradient(154deg, transparent 44.5%, rgba(255, 42, 44, 0) 46%, rgba(255, 49, 42, .4) 47.5%, rgba(255, 202, 72, .98) 49.25%, #fff3bb 50%, rgba(255, 119, 31, .98) 50.75%, rgba(223, 25, 42, .38) 52.5%, transparent 54%); filter: drop-shadow(0 0 6px rgba(255, 224, 125, .9)) drop-shadow(0 0 24px rgba(255, 65, 37, .76)); mix-blend-mode: screen; transform-origin: center; }.manga-army-slash-energy::before, .manga-army-slash-energy::after { position: absolute; content: ''; pointer-events: none; }.manga-army-slash-energy::before { inset: 22% 10%; background: radial-gradient(ellipse at 31% 58%, rgba(255, 203, 88, .58), transparent 3%), radial-gradient(ellipse at 57% 46%, rgba(255, 54, 44, .7), transparent 3%), radial-gradient(ellipse at 76% 42%, rgba(255, 223, 123, .56), transparent 2.5%); filter: blur(1px); }.manga-army-slash-energy::after { inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(255, 70, 40, .28), transparent 26%); filter: blur(22px); }
+
+/* The final formation uses large, waist-up silhouettes to fill the entire chapter. */
+@media (min-width: 721px) { .manga-summoning-soldier { width: 29vw; height: 76%; aspect-ratio: auto; overflow: hidden; }.manga-summoning-soldier img { object-fit: cover; object-position: center 18%; animation: manga-soldier-portrait-breathe 12s ease-in-out infinite; transform-origin: center 22%; }.soldier-guardian { top: 54%; left: 50%; width: 34vw; height: 91%; }.soldier-mage { top: 58%; left: 28%; }.soldier-knight { top: 58%; left: 72%; }.soldier-spearman { top: 60%; left: 8%; }.soldier-assassin { top: 60%; left: 92%; } }
+@keyframes manga-soldier-portrait-breathe { 0%, 100% { transform: scale(1.34) translateY(0); } 50% { transform: scale(1.37) translateY(-5px); } }
+@media (max-width: 720px) { .manga-summoning-soldier { width: 49vw; height: 68%; aspect-ratio: auto; overflow: hidden; }.manga-summoning-soldier img { object-fit: cover; object-position: center 17%; animation-name: manga-soldier-portrait-breathe; }.soldier-guardian { width: 58vw; height: 82%; top: 55%; }.soldier-mage { left: 28%; top: 59%; }.soldier-knight { left: 72%; top: 59%; }.soldier-spearman { left: 4%; top: 61%; }.soldier-assassin { left: 96%; top: 61%; } }
+@media (prefers-reduced-motion: reduce) { .manga-army-slash-energy { display: none; }.manga-summoning-soldier img { animation: none; transform: scale(1.34); } }
+
+/* The stunt remains behind the summoned smoke; its slash cuts the smoke away from right to left. */
+.manga-summoning { min-height: 390svh; }.manga-assassin-video { position: absolute; z-index: 7; inset: 0; margin: 0; overflow: hidden; pointer-events: none; background: #050608; }.manga-assassin-video video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+@media (max-width: 720px) { .manga-summoning { min-height: 330svh; }.manga-assassin-video video { object-position: 52% center; } }
+@media (prefers-reduced-motion: reduce) { .manga-assassin-video { display: none; } }
+
+/* Final chapter: particles sample the actual portfolio JV mark and assemble after the slash. */
+.manga-summoning { min-height: 650svh; }.manga-jv-particle-canvas { position: absolute !important; z-index: 4; inset: 0; display: block !important; width: 100% !important; height: 100% !important; pointer-events: none; }.manga-jv-particle-fallback { position: absolute; z-index: 4; top: 50%; left: 50%; width: min(70vw, 620px); aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%); }.manga-jv-particle-fallback img { object-fit: contain; filter: sepia(1) saturate(2.8) hue-rotate(338deg) brightness(1.08) drop-shadow(0 0 26px rgba(255, 106, 31, .5)); }
+@media (max-width: 720px) { .manga-summoning { min-height: 520svh; }.manga-jv-particle-fallback { width: 82vw; } }
+@media (prefers-reduced-motion: reduce) { .manga-summoning { min-height: min(100svh, 720px); }.manga-summoning-stage { position: relative; height: min(100svh, 720px); }.manga-jv-particle-fallback { display: block; }.manga-jv-particle-canvas { display: none !important; } }
+
+/* Dedicated scroll window for the Overview teleport; all artwork remains contained in this hero. */
+@media (min-width: 721px) {
+  .manga-hero--teleport { height: auto; min-height: 170svh; overflow: visible; padding: 0; }
+  .manga-hero--teleport::before, .manga-hero--teleport::after { display: none; }
+  .manga-hero--teleport .manga-hero-stage { position: sticky; z-index: 2; top: 112px; height: calc(100svh - 112px); overflow: hidden; isolation: isolate; }
+  .manga-hero--teleport .manga-hero-stage::before, .manga-hero--teleport .manga-hero-stage::after { position: absolute; z-index: 1; right: 0; left: 0; pointer-events: none; content: ''; }
+  .manga-hero--teleport .manga-hero-stage::before { inset: 0; background: linear-gradient(90deg, rgba(5, 7, 12, .96) 0%, rgba(5, 7, 12, .86) 34%, rgba(5, 7, 12, .38) 60%, transparent 100%); }
+  .manga-hero--teleport .manga-hero-stage::after { bottom: 0; height: 30%; background: linear-gradient(transparent, rgba(5, 7, 12, .72)); }
+  .manga-hero--teleport .manga-hero-grid { position: relative; z-index: 6; display: flex; align-items: center; min-height: 100%; height: 100%; padding: clamp(42px, 5vw, 78px) 0; }
+}
+@media (max-width: 720px) {
+  .manga-hero--teleport { min-height: 145svh; overflow: visible; padding: 0; }
+  .manga-hero--teleport::before, .manga-hero--teleport::after { display: none; }
+  .manga-hero--teleport .manga-hero-stage { position: sticky; z-index: 2; top: 66px; height: calc(100svh - 66px); overflow: hidden; isolation: isolate; }
+  .manga-hero--teleport .manga-hero-stage::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(5, 7, 12, .94) 0%, rgba(5, 7, 12, .78) 64%, rgba(5, 7, 12, .28) 100%); content: ''; pointer-events: none; }
+  .manga-hero--teleport .manga-hero-grid { position: relative; z-index: 6; }
+}

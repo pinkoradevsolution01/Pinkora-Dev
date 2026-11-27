@@ -11,11 +11,11 @@ type Soldier = {
 };
 
 const soldiers: Soldier[] = [
-  { name: 'Shadow mage', src: '/images/summoning-mage.png', className: 'soldier-mage', start: .68 },
-  { name: 'Shadow spearman', src: '/images/summoning-spearman.png', className: 'soldier-spearman', start: .74 },
-  { name: 'Shadow guardian', src: '/images/summoning-guardian.png', className: 'soldier-guardian', start: .80 },
-  { name: 'Shadow knight', src: '/images/summoning-knight.png', className: 'soldier-knight', start: .86 },
-  { name: 'Shadow assassin', src: '/images/summoning-assassin.png', className: 'soldier-assassin', start: .92 },
+  { name: 'Node.js shadow mage', src: '/images/summoning-nodejs-mage.png', className: 'soldier-mage', start: .87 },
+  { name: 'Flutter shadow spearman', src: '/images/summoning-flutter-spearman.png', className: 'soldier-spearman', start: .895 },
+  { name: 'Supabase shadow guardian', src: '/images/summoning-supabase-guardian.png', className: 'soldier-guardian', start: .92 },
+  { name: 'Next.js shadow knight', src: '/images/summoning-nextjs-knight.png', className: 'soldier-knight', start: .945 },
+  { name: 'React shadow assassin', src: '/images/summoning-react-assassin.png', className: 'soldier-assassin', start: .97 },
 ];
 
 function SoldierFigure({ soldier, progress }: { soldier: Soldier; progress: MotionValue<number> }) {
