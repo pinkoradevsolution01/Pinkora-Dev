@@ -1,10 +1,4 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
-import { HeroVideo } from '@/components/hero-video';
-import { LandingExperience } from '@/components/landing-experience';
-import { FeedbackSection } from '@/components/feedback-section';
-import { InnovationOverview } from '@/components/innovation-overview';
 import { MangaOverview } from '@/components/manga-overview';
 
 export const metadata: Metadata = {
@@ -13,6 +7,7 @@ export const metadata: Metadata = {
   description: 'JVerse is Jay-Be Gubot’s portfolio for practical digital systems, software solutions, and community innovation.',
 };
 
+/* Legacy overview retained in source history only; no longer imported into the route bundle.
 const projects = [
   { title: 'JVerse AI', description: 'A local-first AI workspace that connects secure cloud collaboration with trusted Windows desktop capabilities.', href: '/portfolio#jverse-ai', image: '/images/jverse-ai.png', imageAlt: 'JVerse AI neon monogram' },
   { title: 'Smart Monitoring System', description: 'Connected CCTV, POS activity, and analytics in one retail command center.', href: '/portfolio', image: '/images/smart-monitoring-system.png', imageAlt: 'Smart Monitoring System logo' },
@@ -64,6 +59,8 @@ function LegacyOverview() {
     </LandingExperience>
   );
 }
+
+*/
 
 export default function HomePage() {
   return <MangaOverview />;
