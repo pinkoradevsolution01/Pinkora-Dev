@@ -446,3 +446,21 @@ h1, h2, h3 { text-wrap: balance; }
 .manga-speech-chip { position: absolute; z-index: 5; top: 8%; right: 8%; padding: 8px 10px; border: 2px solid var(--text); background: var(--accent); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 800; letter-spacing: .06em; box-shadow: 4px 4px 0 var(--text); transform: rotate(4deg); animation: manga-speech-in .48s .2s both; }.manga-speech-chip::after { position: absolute; right: 16px; bottom: -9px; width: 14px; height: 14px; border-right: 2px solid var(--text); border-bottom: 2px solid var(--text); background: var(--accent); content: ''; transform: rotate(45deg); }
 @keyframes manga-speech-in { from { opacity: 0; transform: translateY(10px) rotate(4deg) scale(.94); } to { opacity: 1; transform: rotate(4deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .manga-speech-chip { animation: none; transform: none; } }
+
+/* Rooftop hero: the supplied artwork is the immediate fallback; WebGL only distorts a feathered coat-tail mask. */
+.manga-hero { min-height: clamp(600px, 64vw, 760px); isolation: isolate; overflow: hidden; background: #08090d; }
+.manga-rooftop { position: absolute; z-index: 0; inset: 0; margin: 0; overflow: hidden; background: #08090d; }
+.manga-rooftop > img { object-fit: cover; object-position: 68% center; }
+.manga-rooftop-canvas { position: absolute !important; z-index: 1; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; }
+.manga-rooftop-fog, .manga-rooftop-particles { position: absolute; z-index: 2; inset: auto 0 0; pointer-events: none; }
+.manga-rooftop-fog { height: 42%; background: radial-gradient(ellipse at 56% 72%, rgba(223, 231, 255, .1), transparent 50%), linear-gradient(90deg, rgba(5, 7, 12, .04), rgba(189, 199, 217, .09), rgba(5, 7, 12, .02)); filter: blur(8px); opacity: .48; animation: manga-rooftop-fog 18s ease-in-out infinite alternate; }
+.manga-rooftop-particles { top: 0; height: 100%; background-image: radial-gradient(circle, rgba(188, 155, 255, .68) 0 1px, transparent 1.4px); background-size: 180px 180px; background-position: 22px 44px; opacity: .17; animation: manga-rooftop-particles 15s linear infinite; }
+.manga-hero::before { z-index: 1; background: linear-gradient(90deg, rgba(5, 7, 12, .96) 0%, rgba(5, 7, 12, .88) 34%, rgba(5, 7, 12, .43) 58%, rgba(5, 7, 12, .08) 100%); background-image: linear-gradient(90deg, rgba(5, 7, 12, .96) 0%, rgba(5, 7, 12, .88) 34%, rgba(5, 7, 12, .43) 58%, rgba(5, 7, 12, .08) 100%); opacity: 1; mask-image: none; }
+.manga-hero::after { position: absolute; z-index: 1; inset: auto 0 0; height: 28%; background: linear-gradient(transparent, rgba(5, 7, 12, .72)); content: ''; pointer-events: none; }
+.manga-hero-grid { z-index: 2; display: block; min-height: clamp(600px, 64vw, 760px); padding-top: clamp(76px, 12vw, 144px); padding-bottom: clamp(76px, 11vw, 128px); }
+.manga-hero-copy { position: relative; max-width: min(720px, 62vw); text-shadow: 0 2px 18px rgba(0, 0, 0, .58); }
+.manga-hero-note { color: #ffd3a1; }
+@keyframes manga-rooftop-fog { from { transform: translateX(-2%) translateY(0); } to { transform: translateX(3%) translateY(-1%); } }
+@keyframes manga-rooftop-particles { from { background-position: 22px 44px; } to { background-position: -20px 10px; } }
+@media (max-width: 720px) { .manga-hero, .manga-hero-grid { min-height: 620px; }.manga-rooftop > img { object-position: 74% center; }.manga-hero-grid { display: flex; align-items: flex-end; padding-top: 76px; }.manga-hero-copy { max-width: 100%; }.manga-hero::before { background-image: linear-gradient(90deg, rgba(5, 7, 12, .94) 0%, rgba(5, 7, 12, .79) 64%, rgba(5, 7, 12, .3) 100%); }.manga-rooftop-fog { opacity: .32; }.manga-rooftop-particles { opacity: .11; } }
+@media (prefers-reduced-motion: reduce) { .manga-rooftop-canvas { display: none; }.manga-rooftop-fog, .manga-rooftop-particles { animation: none; } }
