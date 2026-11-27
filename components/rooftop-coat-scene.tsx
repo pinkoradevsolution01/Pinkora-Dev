@@ -16,7 +16,7 @@ const vertexShader = `
 `;
 
 const fragmentShader = `
-  uniform sampler2D uTexture;
+  uniform sampler2D uCoat;
   uniform float uTime;
   uniform float uContainerAspect;
   varying vec2 vUv;
@@ -33,34 +33,30 @@ const fragmentShader = `
 
   void main() {
     vec2 uv = coverUv(vUv);
-    // Feathered lower-right mask: only the free coat tails receive motion.
-    float lowerCoat = smoothstep(.52, .67, uv.y) * smoothstep(.54, .69, uv.x);
-    float rightLimit = 1.0 - smoothstep(.94, 1.0, uv.x);
-    float lowerLimit = 1.0 - smoothstep(.94, 1.0, uv.y);
-    float diagonalEdge = smoothstep(.45, .72, uv.y - (uv.x - .62) * .25);
-    float mask = lowerCoat * rightLimit * lowerLimit * diagonalEdge;
-    float attachment = smoothstep(.58, .76, uv.y);
-    float flutter = sin(uv.y * 26.0 + uTime * .64) + .42 * sin(uv.y * 14.0 - uTime * .37 + uv.x * 7.0);
-    float offset = flutter * .0065 * attachment * mask;
-    vec4 color = texture2D(uTexture, uv + vec2(offset, 0.0));
-    gl_FragColor = vec4(color.rgb, mask * attachment * .42);
+    // The source is a transparent coat-only layer. The waist remains fixed;
+    // the displacement increases only through the free lower fabric.
+    float attachment = smoothstep(.53, .78, uv.y);
+    float flutter = sin(uv.y * 25.0 + uTime * .58) + .38 * sin(uv.y * 13.0 - uTime * .31 + uv.x * 8.0);
+    float offset = flutter * .007 * attachment;
+    vec4 coat = texture2D(uCoat, uv + vec2(offset, 0.0));
+    gl_FragColor = vec4(coat.rgb, coat.a * .84);
   }
 `;
 
 function CoatOverlay() {
-  const texture = useTexture('/images/ember-lit-rooftop-sentinel.png');
+  const coat = useTexture('/images/ember-lit-rooftop-coat-overlay.png');
   const { viewport, size } = useThree();
   const material = useMemo(() => new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     uniforms: {
-      uTexture: { value: texture },
+      uCoat: { value: coat },
       uTime: { value: 0 },
       uContainerAspect: { value: 1 },
     },
     vertexShader,
     fragmentShader,
-  }), [texture]);
+  }), [coat]);
 
   useEffect(() => () => material.dispose(), [material]);
   useFrame((state) => {
