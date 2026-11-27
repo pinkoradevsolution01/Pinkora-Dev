@@ -23,15 +23,15 @@ function EmblemLayers() {
       <Float speed={0.72} rotationIntensity={0.14} floatIntensity={0.28}>
         <mesh position={[0.08, -0.08, -0.18]} scale={[2.9, 2.9, 1]}>
           <planeGeometry args={[1, 1]} />
-          <meshBasicMaterial color="#04d9ff" transparent opacity={0.22} toneMapped={false} />
+          <meshBasicMaterial color="#ff6a1f" transparent opacity={0.22} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0, 0.03]} scale={[2.72, 2.72, 1]}>
           <planeGeometry args={[1, 1]} />
           <meshBasicMaterial map={texture} transparent toneMapped={false} />
         </mesh>
       </Float>
-      <pointLight color="#36eaff" intensity={3.2} distance={5} position={[1.5, 1.2, 2]} />
-      <pointLight color="#1b56ff" intensity={1.2} distance={4} position={[-1.8, -1, 1]} />
+      <pointLight color="#ff9a3d" intensity={3.2} distance={5} position={[1.5, 1.2, 2]} />
+      <pointLight color="#1a4caa" intensity={1.2} distance={4} position={[-1.8, -1, 1]} />
     </group>
   );
 }
@@ -44,11 +44,11 @@ function FloatingFragments() {
         <Float key={index} speed={0.46 + index * 0.08} rotationIntensity={0.68} floatIntensity={0.42}>
           <mesh position={position} rotation={[index, index * 0.4, index * 0.2]}>
             <tetrahedronGeometry args={[0.075 + (index % 2) * 0.025, 0]} />
-            <meshStandardMaterial color={index % 2 ? '#ec46ff' : '#04d9ff'} emissive="#0047a8" emissiveIntensity={0.7} metalness={0.86} roughness={0.24} />
+            <meshStandardMaterial color={index % 2 ? '#ff254b' : '#ff6a1f'} emissive="#0d2b68" emissiveIntensity={0.7} metalness={0.86} roughness={0.24} />
           </mesh>
         </Float>
       ))}
-      <Sparkles count={18} scale={[4.2, 3.5, 1]} size={1.6} speed={0.12} color="#b7f5ff" />
+      <Sparkles count={18} scale={[4.2, 3.5, 1]} size={1.6} speed={0.12} color="#ffd3a1" />
     </>
   );
 }
