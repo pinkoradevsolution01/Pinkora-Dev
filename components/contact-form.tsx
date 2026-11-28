@@ -46,11 +46,10 @@ export function ContactForm() {
     }
   }
 
-  if (checking) return <p className="next-contact-member-message">Checking your member access...</p>;
-  if (!user) return <div className="next-contact-member-message"><strong>JVerse member access required</strong><p>Create an account or sign in to send a secure message. You can still use the direct email shown beside this form.</p><Link className="next-button next-button-primary" href="/my-account?mode=register">Sign up or sign in</Link></div>;
-
-  return <form className="next-form" onSubmit={submit}>
-    <p className="next-contact-member-note">Sending as <strong>{user.name}</strong> ({user.email})</p>
+  return <form className="next-form" onSubmit={submit} aria-busy={checking}>
+    {checking ? <p className="next-contact-member-note">Checking your member access…</p> : user ? <p className="next-contact-member-note">Sending as <strong>{user.name}</strong> ({user.email})</p> : <div className="next-contact-member-message"><strong>Sign in to send your message</strong><p>JVerse keeps project inquiries secure. Create an account or sign in, then return here to send your message.</p><Link className="next-button next-button-primary" href="/my-account?mode=register">Sign up or sign in</Link></div>}
+    <fieldset disabled={checking || !user} aria-describedby={user ? undefined : 'contact-member-access'}>
+      <span id="contact-member-access" className="sr-only">Sign in is required before a project message can be sent.</span>
     <label>Phone <span>Optional</span><input name="phone" maxLength={40} placeholder="+63 123 456 7890" /></label>
     <label>Subject<input required name="subject" maxLength={180} placeholder="What would you like to build?" /></label>
     <div className="next-schedule-grid">
@@ -59,6 +58,7 @@ export function ContactForm() {
     </div>
     <label>Message<textarea required minLength={10} maxLength={5000} name="message" rows={6} placeholder="Tell us more about your project or inquiry..." /></label>
     <button className="next-button next-button-primary" disabled={sending}>{sending ? 'Sending...' : 'Send message'}</button>
+    </fieldset>
     {message && <p className="next-form-message">{message}</p>}
   </form>;
 }

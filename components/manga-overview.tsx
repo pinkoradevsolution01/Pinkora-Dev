@@ -64,7 +64,7 @@ export function MangaOverview() {
 
       <MangaReveal className="manga-next-chapter-reveal">
       <section className="manga-next-chapter next-container manga-draw-border" aria-labelledby="next-chapter-title">
-        <p className="manga-kicker">05 // The next chapter</p><h2 id="next-chapter-title">Let&apos;s build the next chapter.</h2><p>Have a workflow, product, or idea that needs a clearer digital path? Start with the challenge.</p><Link href="/get-in-touch" className="manga-button manga-button-primary">Start a Project</Link>
+        <p className="manga-kicker">05 // The next chapter</p><h2 id="next-chapter-title">Let&apos;s build the next chapter.</h2><p>Have a workflow, product, or idea that needs a clearer digital path? Start with the challenge.</p><Link href="/get-in-touch#send-message" className="manga-button manga-button-primary">Start a Project</Link>
       </section>
       </MangaReveal>
     </main>

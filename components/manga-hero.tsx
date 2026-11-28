@@ -18,7 +18,7 @@ export function MangaHero() {
             <p className="manga-hero-intro">I&apos;m Jay-Be Gubot. I build web, mobile, and AI applications that turn real-world problems into useful digital experiences.</p>
             <div className="manga-hero-actions">
               <Link href="/portfolio" className="manga-button manga-button-primary">Explore My Work</Link>
-              <Link href="/get-in-touch" className="manga-button manga-button-secondary">Start a Project</Link>
+              <Link href="/get-in-touch#send-message" className="manga-button manga-button-secondary">Start a Project</Link>
             </div>
           <p className="manga-hero-note">Founder of JVerse · Full-Stack Developer &amp; Innovator</p>
             </div>

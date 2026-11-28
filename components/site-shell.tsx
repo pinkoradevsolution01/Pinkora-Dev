@@ -128,7 +128,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <Link href={accountUser ? '/my-account' : '/my-account?mode=register'} className="next-account-link" onClick={() => setMenuOpen(false)}>
                 {accountUser ? 'My Account' : 'Sign up'}
               </Link>
-              <Link href="/get-in-touch" className="next-header-cta" onClick={() => { trackAnalyticsEvent('consultation_cta_click', { placement: 'header' }); setMenuOpen(false); }}>
+              <Link href="/get-in-touch#send-message" className="next-header-cta" onClick={() => { trackAnalyticsEvent('consultation_cta_click', { placement: 'header' }); setMenuOpen(false); }}>
                 Start a Project
               </Link>
             </div>
@@ -142,7 +142,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <footer className="next-footer">
         <div className="next-container">
           <span>© {new Date().getFullYear()} JVerse. Built with intention.</span>
-          <Link href="/get-in-touch">Start a project</Link>
+          <Link href="/get-in-touch#send-message">Start a project</Link>
         </div>
       </footer>
       <TileMotion routeKey={pathname} />

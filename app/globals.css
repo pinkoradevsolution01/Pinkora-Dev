@@ -267,6 +267,9 @@ html[data-theme='light'] .next-brand-logo-light { display: block; }
 .next-contact-member-message strong { color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 1.04rem; }
 .next-contact-member-message p, .next-contact-member-note { margin: 0; color: var(--muted); font-size: .88rem; }
 .next-contact-member-message .next-button { width: fit-content; }
+.next-form fieldset { display: grid; min-width: 0; margin: 0; padding: 0; border: 0; gap: 16px; }
+.next-form fieldset:disabled { opacity: .58; }
+.next-form fieldset:disabled input, .next-form fieldset:disabled textarea, .next-form fieldset:disabled button { cursor: not-allowed; }
 .next-password-input { position: relative; display: block; margin-top: 7px; }
 .next-password-input input { width: 100%; padding-right: 48px !important; }
 .next-password-input button { position: absolute; top: 50%; right: 7px; display: grid; width: 34px; height: 34px; place-items: center; padding: 0; border: 0; border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; transform: translateY(-50%); }
