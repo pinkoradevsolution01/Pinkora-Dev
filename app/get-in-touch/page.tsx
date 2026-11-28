@@ -16,8 +16,8 @@ export default function ContactPage() {
         title="Let&apos;s build the next chapter."
         description="Tell us about the system, product, or workflow you want to improve."
       />
-      <section id="send-message" className="next-section next-container next-contact-layout" tabIndex={-1}>
-        <div className="next-form-card">
+      <section className="next-section next-container next-contact-layout">
+        <div id="send-message" className="next-form-card" tabIndex={-1}>
           <span className="next-eyebrow">Send a message</span>
           <h2>Start with the challenge.</h2>
           <ContactForm />

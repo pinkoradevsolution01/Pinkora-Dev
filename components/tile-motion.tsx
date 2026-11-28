@@ -30,7 +30,9 @@ export function TileMotion({ routeKey }: { routeKey: string }) {
     const register = (element: Element) => {
       if (!(element instanceof HTMLElement) || element.classList.contains('next-tile-ready')) return;
       element.classList.add('next-tile-ready');
-      if (reduceMotion) element.classList.add('next-tile-visible');
+      // The contact card can be opened directly through a URL hash. Never leave it
+      // hidden while the browser completes that navigation.
+      if (reduceMotion || element.id === 'send-message') element.classList.add('next-tile-visible');
       else observer.observe(element);
     };
 
