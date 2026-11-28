@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackAnalyticsEvent } from '@/lib/analytics-client';
 import { KuyaJayAssistant } from '@/components/kuya-jay-assistant';
+import { TileMotion } from '@/components/tile-motion';
 import { PointerAura } from '@/components/pointer-aura';
 
 const links = [
@@ -144,6 +145,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <Link href="/get-in-touch">Start a project</Link>
         </div>
       </footer>
+      <TileMotion routeKey={pathname} />
       <PointerAura />
       <KuyaJayAssistant />
     </div>

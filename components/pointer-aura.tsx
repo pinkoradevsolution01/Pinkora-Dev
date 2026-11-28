@@ -1,50 +1,66 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
-/** A desktop-only visual trail. It never intercepts clicks or replaces the cursor. */
+const NO_PARTICLE_SELECTOR = [
+  'a', 'button', 'input', 'textarea', 'select', 'option', 'video', 'img', 'svg',
+  'h1', 'h2', 'h3', 'h4', 'p', 'li', 'label',
+  '.manga-hero', '.next-video-hero', '.manga-summoning', '.manga-assassin-video',
+  '.next-assistant', '.next-header', '.next-footer', '[data-no-particle-field]',
+].join(',');
+
+/** Light-theme-only ambient particles for ordinary background surfaces. */
 export function PointerAura() {
-  const auraRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(false);
+  const pointerX = useMotionValue(-180);
+  const pointerY = useMotionValue(-180);
+  const springX = useSpring(pointerX, { stiffness: 650, damping: 40, mass: 0.32 });
+  const springY = useSpring(pointerY, { stiffness: 650, damping: 40, mass: 0.32 });
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const aura = auraRef.current;
-    if (!aura) return;
-
-    let frame = 0;
-    let targetX = -120;
-    let targetY = -120;
-    let currentX = -120;
-    let currentY = -120;
-
-    const render = () => {
-      currentX += (targetX - currentX) * 0.16;
-      currentY += (targetY - currentY) * 0.16;
-      aura.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-      if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
-        frame = window.requestAnimationFrame(render);
-      } else {
-        frame = 0;
-      }
-    };
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
-      targetX = event.clientX;
-      targetY = event.clientY;
-      aura.classList.add('is-visible');
-      if (!frame) frame = window.requestAnimationFrame(render);
+      const target = event.target;
+      const isLightTheme = document.documentElement.dataset.theme === 'light';
+      const isEligible = isLightTheme && target instanceof Element && !target.closest(NO_PARTICLE_SELECTOR);
+      if (isEligible !== activeRef.current) {
+        activeRef.current = isEligible;
+        setIsVisible(isEligible);
+      }
+      if (!isEligible) return;
+      pointerX.set(event.clientX - 72);
+      pointerY.set(event.clientY - 72);
     };
-    const onPointerLeave = () => aura.classList.remove('is-visible');
+    const onPointerLeave = () => {
+      activeRef.current = false;
+      setIsVisible(false);
+    };
+
+    const themeObserver = new MutationObserver(onPointerLeave);
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('mouseleave', onPointerLeave);
+    window.addEventListener('blur', onPointerLeave);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return () => {
-      window.cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('mouseleave', onPointerLeave);
+      window.removeEventListener('blur', onPointerLeave);
+      themeObserver.disconnect();
     };
-  }, []);
+  }, [pointerX, pointerY]);
 
-  return <div ref={auraRef} className="next-pointer-aura" aria-hidden="true" />;
+  return (
+    <motion.div
+      className={`jv-light-particle-field${isVisible ? ' is-visible' : ''}`}
+      style={{ x: springX, y: springY }}
+      aria-hidden="true"
+    >
+      {Array.from({ length: 13 }, (_, index) => <i key={index} />)}
+    </motion.div>
+  );
 }
