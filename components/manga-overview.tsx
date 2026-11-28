@@ -34,7 +34,7 @@ export function MangaOverview() {
       <section className="manga-section next-container" aria-labelledby="developer-title">
         <div className="manga-section-heading"><p className="manga-kicker">01 // The developer</p><h2 id="developer-title">Built from real work, not empty hype.</h2></div>
         <MangaReveal className="manga-developer-layout">
-          <div className="manga-portrait-panel"><Image src="/images/jay-be-gubot.png" alt="Jay-Be Gubot" fill sizes="(max-width: 760px) 100vw, 34vw" /><span>JAY-BE GUBOT // FOUNDER</span></div>
+          <div className="manga-portrait-panel"><Image src="/images/jaybe-main-cutout-hq.png" alt="Jay-Be Gubot" fill sizes="(max-width: 860px) 100vw, 38vw" priority /><span>JAY-BE GUBOT // FOUNDER</span></div>
           <div className="manga-panel-stack">{developerPanels.map((panel, index) => <article className="manga-story-panel" key={panel.title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{panel.title}</h3><p>{panel.text}</p></div></article>)}</div>
         </MangaReveal>
       </section>

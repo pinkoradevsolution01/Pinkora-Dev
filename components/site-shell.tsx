@@ -12,7 +12,6 @@ const links = [
   { href: '/solutions', label: 'Services' },
   { href: '/who-am-i', label: 'About' },
   { href: '/collaborations', label: 'Community' },
-  { href: '/get-in-touch', label: 'Start a Project' },
 ];
 
 const portfolioLinks = [
