@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/page-hero';
+import { ResumeDownloadButton } from '@/components/resume-download-button';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -137,7 +138,7 @@ export default function AboutPage() {
           <p>I&apos;m driven by the belief that technology should make life simpler, smarter, and more connected. My work focuses on systems that bridge the gap between everyday operations and the possibilities of modern software.</p>
           <p>From point-of-sale terminals to business dashboards and video monitoring tools, I create products that are practical, accessible, and ready to grow.</p>
         </div>
-        <Image src="/images/jay-be-gubot.png" alt="Jay-Be Gubot" width={720} height={720} priority />
+        <div className="next-about-portrait-with-resume"><Image src="/images/jay-be-gubot.png" alt="Jay-Be Gubot" width={720} height={720} priority /><ResumeDownloadButton /></div>
       </section>
 
       <section className="next-section next-container">

@@ -528,6 +528,9 @@ html[data-theme='light'] body { background-image: radial-gradient(circle, rgba(1
 .manga-hero { min-height: clamp(600px, 64vw, 760px); isolation: isolate; overflow: hidden; background: #08090d; }
 .manga-rooftop { position: absolute; z-index: 0; inset: 0; margin: 0; overflow: hidden; background: #08090d; }
 .manga-rooftop > img, .manga-rooftop-city-plate > img { object-fit: cover; object-position: 68% center; }
+.manga-rooftop-city-background { object-fit: cover !important; object-position: 58% center !important; }
+/* Preserve the full sentinel in wide heroes; the city fills the remaining width behind it. */
+.manga-rooftop-sentinel { object-fit: contain !important; object-position: right center !important; }
 .manga-rooftop-city-plate { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; will-change: clip-path; }
 .manga-teleport-rift { position: absolute; z-index: 5; top: 51%; left: 78%; width: clamp(138px, 15vw, 296px); aspect-ratio: 1; border: 2px solid rgba(255, 126, 48, .54); border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 121, 41, .28) 0 7deg, transparent 7deg 19deg); box-shadow: inset 0 0 0 11px rgba(4, 5, 7, .84), inset 0 0 35px rgba(0, 0, 0, .96); mix-blend-mode: screen; pointer-events: none; transform-origin: center; }
 .manga-teleport-rift::before, .manga-teleport-rift::after { position: absolute; border: 1px solid rgba(255, 215, 174, .46); border-radius: inherit; content: ''; inset: 13%; }.manga-teleport-rift::after { border-style: dashed; inset: 29%; }
@@ -542,7 +545,7 @@ html[data-theme='light'] body { background-image: radial-gradient(circle, rgba(1
 .manga-hero-note { color: #ffd3a1; }
 @keyframes manga-rooftop-fog { from { transform: translateX(-2%) translateY(0); } to { transform: translateX(3%) translateY(-1%); } }
 @keyframes manga-rooftop-particles { from { background-position: 22px 44px; } to { background-position: -20px 10px; } }
-@media (max-width: 720px) { .manga-hero, .manga-hero-grid { min-height: 620px; }.manga-rooftop > img { object-position: 74% center; }.manga-hero-grid { display: flex; align-items: flex-end; padding-top: 76px; }.manga-hero-copy { max-width: 100%; }.manga-hero::before { background-image: linear-gradient(90deg, rgba(5, 7, 12, .94) 0%, rgba(5, 7, 12, .79) 64%, rgba(5, 7, 12, .3) 100%); }.manga-rooftop-fog { opacity: .32; }.manga-rooftop-particles { opacity: .11; } }
+@media (max-width: 720px) { .manga-hero, .manga-hero-grid { min-height: 620px; }.manga-rooftop > img { object-position: 74% center; }.manga-rooftop-sentinel { object-fit: cover !important; object-position: 74% center !important; }.manga-hero-grid { display: flex; align-items: flex-end; padding-top: 76px; }.manga-hero-copy { max-width: 100%; }.manga-hero::before { background-image: linear-gradient(90deg, rgba(5, 7, 12, .94) 0%, rgba(5, 7, 12, .79) 64%, rgba(5, 7, 12, .3) 100%); }.manga-rooftop-fog { opacity: .32; }.manga-rooftop-particles { opacity: .11; } }
 @media (prefers-reduced-motion: reduce) { .manga-rooftop-canvas { display: none; }.manga-rooftop-coat, .manga-rooftop-fog, .manga-rooftop-particles { animation: none !important; } }
 
 /* Teleport sequence: the original sentinel holds, then a clean city plate expands over only the figure. */
@@ -656,9 +659,57 @@ html[data-theme='light'] body { background-image: radial-gradient(circle, rgba(1
 
 /* Responsive containment: the developer chapter remains balanced without an oversized portrait or cropped panels. */
 .manga-developer-layout { grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr); align-items: start; }.manga-portrait-panel { width: 100%; max-width: 520px; min-height: 0; height: clamp(480px, 45vw, 620px); aspect-ratio: 4 / 5; background: radial-gradient(circle at 52% 31%, rgba(255, 129, 56, .34), transparent 26%), linear-gradient(145deg, #25232a 0%, #0d0e13 58%, #08090d 100%); }.manga-portrait-panel img { object-fit: contain; object-position: center bottom; padding: 0; transform: scale(1.07); transform-origin: center bottom; }.manga-panel-stack { min-height: clamp(480px, 45vw, 620px); grid-template-rows: repeat(3, minmax(0, 1fr)); align-content: stretch; }.manga-story-panel { align-items: center; min-height: 0; padding: clamp(18px, 2.25vw, 28px); }.manga-story-panel h3 { font-size: clamp(1.65rem, 2.4vw, 2rem); }.manga-story-panel p { font-size: clamp(.94rem, 1.35vw, 1.05rem); line-height: 1.55; }
+
+/* Resume download: a restrained crack, particle, and loading sequence. */
+.manga-portrait-with-resume, .next-about-portrait-with-resume { display: grid; justify-items: start; gap: 18px; }
+.manga-portrait-with-resume { width: 100%; max-width: 520px; }
+.next-about-portrait-with-resume { width: 100%; max-width: 520px; }
+.next-about-portrait-with-resume > img { display: block; width: 100%; height: auto; }
+.resume-download-button { position: relative; display: inline-grid; min-height: 52px; overflow: visible; isolation: isolate; padding: 13px 19px; border: 2px solid var(--text); color: #fff; background: var(--accent); box-shadow: 4px 4px 0 var(--text); cursor: pointer; font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 850; letter-spacing: .055em; line-height: 1.1; text-transform: uppercase; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.resume-download-button::before, .resume-download-button::after { position: absolute; z-index: -1; top: 49%; left: 50%; width: 42%; height: 2px; background: rgba(245, 242, 235, .88); content: ''; opacity: 0; transform-origin: center; }
+.resume-download-button::before { --crack-angle: 24deg; transform: translate(-50%, -50%) rotate(24deg); }.resume-download-button::after { --crack-angle: -24deg; transform: translate(-50%, -50%) rotate(-24deg); }
+.resume-download-button:hover:not(:disabled), .resume-download-button:focus-visible { box-shadow: 1px 1px 0 var(--text); outline: none; transform: translate(3px, 3px); }
+.resume-download-button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+.resume-download-button:disabled { cursor: wait; }
+.resume-download-button-loader { display: none; }
+.resume-download-button-particles { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.resume-download-button-particles i { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 9px rgba(var(--accent-rgb), .88); opacity: 0; transform: translate(-50%, -50%); }
+.resume-download-button.is-preparing { color: transparent; background: #15161d; box-shadow: 0 0 0 2px var(--accent), 5px 5px 0 var(--text); transform: translate(0); }
+.resume-download-button.is-preparing::before, .resume-download-button.is-preparing::after { opacity: .95; animation: resume-crack-open .72s ease-out both; }
+.resume-download-button.is-preparing::after { animation-delay: .06s; }
+.resume-download-button.is-preparing .resume-download-button-loader { position: absolute; top: 50%; left: 50%; display: block; width: 19px; height: 19px; border: 2px solid rgba(245, 242, 235, .25); border-top-color: var(--accent-2); border-radius: 50%; animation: resume-loader-spin .65s linear infinite; transform: translate(-50%, -50%); }
+.resume-download-button.is-preparing .resume-download-button-particles i { animation: resume-particle-release .7s cubic-bezier(.13,.84,.34,1) both; }
+.resume-download-button-particles i:nth-child(1) { --particle-x: -54px; --particle-y: -30px; }.resume-download-button-particles i:nth-child(2) { --particle-x: -30px; --particle-y: -44px; }.resume-download-button-particles i:nth-child(3) { --particle-x: 8px; --particle-y: -48px; }.resume-download-button-particles i:nth-child(4) { --particle-x: 46px; --particle-y: -34px; }.resume-download-button-particles i:nth-child(5) { --particle-x: 58px; --particle-y: -4px; }.resume-download-button-particles i:nth-child(6) { --particle-x: 45px; --particle-y: 31px; }.resume-download-button-particles i:nth-child(7) { --particle-x: 18px; --particle-y: 46px; }.resume-download-button-particles i:nth-child(8) { --particle-x: -21px; --particle-y: 43px; }.resume-download-button-particles i:nth-child(9) { --particle-x: -52px; --particle-y: 25px; }.resume-download-button-particles i:nth-child(10) { --particle-x: -66px; --particle-y: 1px; }.resume-download-button-particles i:nth-child(11) { --particle-x: 68px; --particle-y: 9px; }.resume-download-button-particles i:nth-child(12) { --particle-x: 3px; --particle-y: -64px; }
+@keyframes resume-crack-open { from { transform: translate(-50%, -50%) scaleX(.1) rotate(var(--crack-angle, 24deg)); } to { transform: translate(-50%, -50%) scaleX(1.35) rotate(var(--crack-angle, 24deg)); } }
+@keyframes resume-particle-release { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--particle-x)), calc(-50% + var(--particle-y))) scale(.05); } }
+@keyframes resume-loader-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (max-width: 860px) { .manga-portrait-with-resume, .next-about-portrait-with-resume { justify-items: center; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .resume-download-button, .resume-download-button::before, .resume-download-button::after, .resume-download-button-particles i, .resume-download-button-loader { animation: none !important; transition: none; } }
 @media (max-width: 1100px) { .manga-section-heading { max-width: min(100%, 720px); }.manga-developer-layout { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); gap: clamp(18px, 3vw, 34px); }.manga-portrait-panel, .manga-panel-stack { min-height: clamp(450px, 52vw, 560px); height: clamp(450px, 52vw, 560px); }.manga-story-panel { grid-template-columns: 56px 1fr; gap: 14px; }.manga-story-panel > span { font-size: 2.7rem; } }
 @media (max-width: 860px) { .manga-developer-layout { grid-template-columns: 1fr; }.manga-portrait-panel { width: min(100%, 540px); height: min(76svh, 620px); margin-inline: auto; }.manga-panel-stack { width: 100%; min-height: 0; height: auto; grid-template-rows: none; }.manga-story-panel { min-height: 0; }.manga-section-heading h2 { font-size: clamp(2.7rem, 10vw, 4.7rem); line-height: .86; } }
 @media (max-width: 640px) { html, body { overflow-x: clip; }.next-container { width: min(100% - 28px, 1180px); }.manga-section { padding-top: clamp(54px, 15vw, 82px); padding-bottom: clamp(54px, 15vw, 82px); }.manga-section-heading { margin-bottom: 26px; }.manga-section-heading h2 { font-size: clamp(2.6rem, 13vw, 4.2rem); }.manga-portrait-panel { height: min(68svh, 520px); border-width: 2px; box-shadow: 5px 5px 0 var(--accent); }.manga-portrait-panel img { padding-inline: 2%; }.manga-portrait-panel span { bottom: 10px; left: 10px; max-width: calc(100% - 20px); font-size: .59rem; }.manga-story-panel { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 18px 16px; border-width: 2px; box-shadow: 4px 4px 0 rgba(var(--accent-rgb), .5); }.manga-story-panel > span { font-size: 2.3rem; }.manga-story-panel h3 { font-size: 1.6rem; }.manga-story-panel p { font-size: .94rem; }.manga-project-meta, .next-section-heading, .next-page-hero, .next-contact-layout, .next-detail-section, .next-case-study-grid { min-width: 0; }.manga-project-meta { flex-wrap: wrap; }.manga-project-body dl div { grid-template-columns: 1fr; gap: 4px; }.manga-project-art > span { max-width: calc(100% - 20px); font-size: .62rem; }.next-form, .next-demo-booking-form, .next-feedback-form { min-width: 0; }.next-form input, .next-form textarea, .next-form select, .next-demo-booking-form input, .next-demo-booking-form textarea, .next-demo-booking-form select, .next-feedback-form input, .next-feedback-form textarea, .next-feedback-form select { max-width: 100%; } }
+
+/* Content imagery is fully contained at every viewport size. Cinematic backgrounds
+   intentionally keep their own cover positioning above. */
+.next-project-logo-panel, .next-case-study-preview, .manga-portrait-with-resume, .next-about-portrait-with-resume { min-width: 0; max-width: 100%; }
+.next-project-logo-panel img, .next-case-study-logo img, .manga-project-art img { object-fit: contain; object-position: center; }
+.manga-portrait-panel img, .next-about-portrait-with-resume > img { object-fit: contain; object-position: center bottom; }
+.next-case-study-preview { min-width: 0; }
+.next-case-study-logo { min-width: 0; }
+@media (max-width: 860px) {
+  .next-edu-project-intro, .next-about-intro, .next-case-study-grid { grid-template-columns: minmax(0, 1fr); }
+  .next-project-logo-panel, .next-case-study-preview, .manga-portrait-with-resume, .next-about-portrait-with-resume { width: min(100%, 520px); margin-inline: auto; }
+  .next-project-logo-panel { justify-self: center; aspect-ratio: 1 / 1; }
+  .next-case-study-preview { justify-self: stretch; }
+  .next-about-portrait-with-resume { justify-items: center; }
+}
+@media (max-width: 640px) {
+  .next-project-logo-panel { width: min(100%, 390px); }
+  .next-case-study-logo { min-height: clamp(190px, 58vw, 250px); }
+  .next-case-study-logo img { padding: 8%; }
+  .manga-portrait-with-resume, .next-about-portrait-with-resume { width: min(100%, 420px); }
+  .next-about-portrait-with-resume > img { max-height: 70svh; object-fit: contain; }
+}
 
 /* Branded desktop cursor: the supplied lightning mark becomes an orange pointer,
    with a calm ambient field on the page and a red ember state for content tiles. */

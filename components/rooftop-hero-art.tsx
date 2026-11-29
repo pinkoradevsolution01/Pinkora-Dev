@@ -24,7 +24,8 @@ export function RooftopHeroArt({ scrollTarget }: RooftopHeroArtProps) {
 
   return (
     <figure className="manga-rooftop" aria-label="Shadowed rooftop sentinel overlooking a city at night">
-      <Image className="manga-rooftop-base" src="/images/ember-lit-rooftop-sentinel.png" alt="A shadowed character in a long coat overlooking a dark city" fill priority sizes="100vw" />
+      <Image className="manga-rooftop-city-background" src="/images/ember-lit-rooftop-city-plate.png" alt="" fill priority sizes="100vw" />
+      <Image className="manga-rooftop-sentinel" src="/images/ember-lit-rooftop-sentinel.png" alt="A shadowed character in a long coat overlooking a dark city" fill priority sizes="100vw" />
       {!reduceMotion && (
         <motion.div className="manga-rooftop-city-plate" style={{ clipPath: cityClip }} aria-hidden="true">
           <Image src="/images/ember-lit-rooftop-city-plate.png" alt="" fill sizes="100vw" />
